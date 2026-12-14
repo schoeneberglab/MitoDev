@@ -1,6 +1,6 @@
 # 4D Cell Segmentation and Tracking
 
-This repository contains the code for the paper **4D mitochondrial network assumes distinct and predictive phenotypes through human lung and intestinal epithelial development** by G. McMahon et al. [Nature Communications, 2026]([https://www.biorxiv.org/content/10.1101/2025.04.09.648043v1](https://www.nature.com/articles/s41467-026-78762-9)). It includes:
+This repository contains the code for the paper **4D mitochondrial network assumes distinct and predictive phenotypes through human lung and intestinal epithelial development** by G. McMahon et al. [Nature Communications, 2026](https://www.biorxiv.org/content/10.1101/2025.04.09.648043v1](https://www.nature.com/articles/s41467-026-78762-9). It includes:
 
 * Downloading a sample data
 * Segmenting cells using **Cellpose**
