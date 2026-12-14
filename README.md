@@ -1,6 +1,6 @@
 # 4D Cell Segmentation and Tracking
 
-This repository contains the code for the paper **4D mitochondrial network assumes distinct and predictive phenotypes through human lung and intestinal epithelial development** by G. McMahon et al. [available on biorxiv](https://www.biorxiv.org/content/10.1101/2025.04.09.648043v1). It includes:
+This repository contains the code for the paper **4D mitochondrial network assumes distinct and predictive phenotypes through human lung and intestinal epithelial development** by G. McMahon et al. [Nature Communications, 2026]([https://www.biorxiv.org/content/10.1101/2025.04.09.648043v1](https://www.nature.com/articles/s41467-026-78762-9)). It includes:
 
 * Downloading a sample data
 * Segmenting cells using **Cellpose**
@@ -206,8 +206,35 @@ You can open this file **on any system**, even without access to the data or Pyt
 
 ## S3 Folder Structure
 
-The data is currently hosted on [Amazon S3](https://schoeneberg-lab-public-data-mcmahon-et-al.s3.amazonaws.com/index.html) and organized by imaging date ('YYYYMMDD') and sample number ('-X'), as described below. Within each sample multiple regions were imaged. Use the table to find data for specific developmental stages and cell types.
-For access to helper scripts such as visualization and data compilation please contact <gmcmahon@ucsd.edu>.
+The data are hosted on Amazon S3 in the bucket `s3://mitodev-2026/` (region `us-east-2`) and organized by imaging date (`YYYYMMDD`) and sample number (`-X`), as described below. Multiple regions were imaged within each sample. Use the table to find data for specific developmental stages and cell types. For access to helper scripts such as visualization and data compilation, please contact [gmcmahon@ucsd.edu](mailto:gmcmahon@ucsd.edu).
+
+### Downloading the data
+
+The bucket uses a Requester Pays configuration, so downloads are billed to your AWS account at standard S3 rates. You need an AWS account and the [AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). Requests without `--request-payer requester` will return "Access Denied."
+
+1. Configure your AWS credentials:
+   ```
+   aws configure
+   ```
+2. Browse the bucket:
+   ```
+   aws s3 ls s3://mitodev-2026/ --request-payer requester
+   aws s3 ls s3://mitodev-2026/data/ --request-payer requester
+   ```
+3. Download a single sample (replace the date folder and sample number with names from the listing):
+   ```
+   aws s3 sync s3://mitodev-2026/data/<YYYYMMDD>/<X>/ ./data/<YYYYMMDD>/<X>/ --request-payer requester
+   ```
+4. Download single-cell data only:
+   ```
+   aws s3 sync s3://mitodev-2026/single_cells/ ./single_cells/ --request-payer requester
+   ```
+5. Download the full dataset:
+   ```
+   aws s3 sync s3://mitodev-2026/ . --request-payer requester
+   ```
+
+The full dataset is large, so we recommend downloading only the samples you need. Transfers to AWS compute resources in `us-east-2` do not incur data transfer charges.
 
 The S3 bucket follows this hierarchical organization:
 ```text
